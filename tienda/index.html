@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tienda · Giulia · ZINE Laboratorios</title>
-<meta name="description" content="La tienda online de ZINE Laboratorios está en preparación. Mientras tanto, consultá disponibilidad por WhatsApp.">
+<meta name="description" content="La tienda online de Giulia y ZINE Laboratorios está en preparación. Consultá disponibilidad por WhatsApp.">
 <meta name="theme-color" content="#241A2C">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Giulia">
 <meta property="og:title" content="Tienda · Giulia · ZINE Laboratorios">
-<meta property="og:description" content="La tienda online de ZINE Laboratorios está en preparación. Mientras tanto, consultá disponibilidad por WhatsApp.">
+<meta property="og:description" content="La tienda online de Giulia y ZINE Laboratorios está en preparación. Consultá disponibilidad por WhatsApp.">
 <meta property="og:image" content="../fotos/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1150">
@@ -288,13 +288,82 @@ p{text-wrap:pretty}
 .store-note{padding-top:16px;border-top:1px solid var(--line);font-size:18px;line-height:1.55;color:var(--ink-soft)}
 @media (min-width:900px){.store-grid{grid-template-columns:1.08fr .92fr;gap:clamp(44px,5vw,72px)}}
 
+.bag-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:var(--pill);background:var(--primary-deep);color:var(--paper);font-size:12px;font-weight:700;line-height:1}
+.bag-badge[hidden]{display:none}
+
+.productos{background:var(--paper)}
+.productos-grid{display:grid;gap:clamp(18px,3vw,28px);margin-top:clamp(26px,4vw,40px);grid-template-columns:1fr}
+.producto{display:flex;flex-direction:column;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.producto:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 22px 44px -36px var(--shadow)}
+.producto-media{position:relative;display:grid;place-items:center;aspect-ratio:1/1;background:linear-gradient(150deg,var(--lilac),var(--paper-deep));border-bottom:1px solid var(--line)}
+.producto-media img{width:100%;height:100%;object-fit:cover}
+.producto-media-mark{display:grid;justify-items:center;gap:12px;padding:24px;color:var(--primary-deep)}
+.producto-media-mark img{width:52px;height:auto;opacity:.9}
+.producto-media-mark span{font-family:var(--display);font-size:clamp(1.35rem,2vw,1.7rem);letter-spacing:.16em;color:var(--primary-deep)}
+.producto-cuerpo{display:flex;flex:1;flex-direction:column;gap:8px;padding:clamp(18px,2.4vw,24px)}
+.producto-marca{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.producto-nombre{font-size:clamp(1.3rem,1.8vw,1.55rem);line-height:1.15;color:var(--ink)}
+.producto-presentacion{font-size:18px;line-height:1.4;color:var(--ink-soft)}
+.producto-descripcion{font-size:18px;line-height:1.5;color:var(--ink-soft)}
+.producto-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
+.producto-precio{font-size:22px;font-weight:700;line-height:1.2;color:var(--primary-deep)}
+.producto-add{min-height:44px;padding:0 18px;font-size:16px}
+.producto-add:disabled{cursor:not-allowed;background:var(--paper-deep);border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:1}
+.productos-nota{margin-top:clamp(26px,4vw,36px);font-size:18px;line-height:1.6;color:var(--ink-soft)}
+@media (min-width:560px){.productos-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.productos-grid{grid-template-columns:repeat(3,1fr)}}
+
+.cart-backdrop{position:fixed;inset:0;z-index:90;background:rgba(42,31,48,.44)}
+.cart-backdrop[hidden]{display:none}
+.cart-drawer{position:fixed;inset:0 0 0 auto;z-index:95;display:flex;flex-direction:column;width:min(430px,100%);height:100dvh;padding:20px clamp(18px,4vw,28px) 18px;background:var(--paper);border-left:1px solid var(--line);box-shadow:-30px 0 60px -40px var(--shadow);overflow:hidden}
+.cart-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.cart-drawer[hidden]{display:none}
+.cart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.cart-head h2{font-size:clamp(1.5rem,2.2vw,1.9rem);color:var(--primary-deep)}
+.cart-close{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--pill);background:transparent;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.cart-close:hover{background:var(--lilac);border-color:var(--primary)}
+.cart-status{margin-top:8px;min-height:1.4em;font-size:18px;line-height:1.4;color:var(--ink-soft)}
+.cart-status:empty{display:none}
+.cart-vacio{margin-top:14px;font-size:18px;line-height:1.5;color:var(--ink-soft)}
+.cart-lineas{display:grid;margin-top:8px}
+.cart-linea{padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-linea-top{display:flex;align-items:start;justify-content:space-between;gap:10px}
+.cart-linea-nombre{font-size:18px;font-weight:600;line-height:1.3;color:var(--ink)}
+.cart-quitar{min-height:36px;padding:0 8px;border:0;background:none;color:var(--primary);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cart-quitar:hover{color:var(--primary-deep)}
+.cart-linea-meta{margin-top:4px;font-size:18px;line-height:1.4;color:var(--ink-soft)}
+.cart-linea-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.cart-qty input{width:80px;min-height:44px;padding:0 8px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--white);font:inherit;font-size:18px;color:var(--ink)}
+.cart-linea-total{font-size:18px;font-weight:700;color:var(--primary-deep)}
+.cart-entrega-wrap{margin-top:14px}
+.cart-entrega{border:0;padding:0;margin:0}
+.cart-entrega legend{padding:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.cart-opcion{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--white);cursor:pointer}
+.cart-opcion+.cart-opcion{margin-top:7px}
+.cart-opcion input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--primary-deep)}
+.cart-opcion strong{display:block;font-size:17px;line-height:1.3;color:var(--ink)}
+.cart-opcion span span{display:block;margin-top:3px;font-size:18px;line-height:1.4;color:var(--ink-soft)}
+.cart-opcion:has(input:checked){border-color:var(--primary);background:var(--lilac)}
+.cart-totales{display:grid;gap:4px}
+.cart-totales div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:18px}
+.cart-totales dt{color:var(--ink-soft)}
+.cart-totales dd{font-weight:600;color:var(--ink)}
+.cart-total dt,.cart-total dd{font-size:20px;color:var(--primary-deep)}
+.cart-pago{display:grid;flex:none;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cart-pago[hidden]{display:none}
+.cart-pago .btn{width:100%}
+.cart-pago-btn:disabled{cursor:not-allowed;background:var(--paper);border:1px dashed var(--line-strong);color:var(--ink-soft);opacity:1}
+.cart-nota{font-size:16px;line-height:1.4;color:var(--ink-soft);text-align:center}
+.btn-wa{background:var(--primary);color:var(--paper)}
+.btn-wa:hover{background:var(--primary-deep)}
+
 .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
 .js [data-reveal].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js [data-reveal]{opacity:1;transform:none;transition:none}
-  .btn,.service,.skip{transition:none}
-  .btn:hover,.service:hover{transform:none}
+  .btn,.service,.producto,.skip{transition:none}
+  .btn:hover,.service:hover,.producto:hover{transform:none}
   .proto-plus::before,.proto-plus::after{transition:none}
 }
 </style>
@@ -329,8 +398,8 @@ p{text-wrap:pretty}
   <div class="wrap store-grid">
     <div>
       <p class="eyebrow">Tienda online</p>
-      <h1 id="store-title">Muy pronto.</h1>
-      <p class="store-lede">La tienda online de ZINE Laboratorios está en preparación. Mientras tanto, podés consultar disponibilidad por WhatsApp.</p>
+      <h1 id="store-title">La tienda abre muy pronto.</h1>
+      <p class="store-lede">Representante oficial en Mar del Plata y Costa Atlántica. La compra online está en preparación; mientras tanto, consultá disponibilidad por WhatsApp.</p>
       <div class="store-actions">
         <a class="btn btn-primary" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20los%20productos%20ZINE.">Consultar productos</a>
         <a class="link-dark" href="../index.html">Volver a los tratamientos</a>
@@ -347,11 +416,11 @@ p{text-wrap:pretty}
   <div class="wrap">
     <div class="store-panel" data-reveal>
       <p class="eyebrow">Mientras tanto</p>
-      <h2>Productos ZINE, con asesoramiento.</h2>
-      <p>Representante oficial en Mar del Plata y Costa Atlántica. Si te interesa un producto, escribime y te cuento qué hay disponible.</p>
+      <h2>Productos ZINE Laboratorios, con asesoramiento.</h2>
+      <p>La tienda online está en preparación. Todavía no hay precios publicados: cuando Giulia pase la lista, van a estar acá.</p>
       <ul class="product-list" aria-label="Productos ZINE"><li><span>Ácido hialurónico</span></li><li><span>Vitamina C</span></li><li><span>Firmo Cream</span></li><li><span>Fresh Legs</span></li><li><span>Línea ZINE</span></li></ul>
       <a class="btn btn-primary" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20los%20productos%20ZINE.">Consultar por WhatsApp</a>
-      <p class="store-note">La compra online abre muy pronto. No hay precios publicados todavía.</p>
+      <p class="store-note">La compra online abre muy pronto.</p>
     </div>
   </div>
 </section>
@@ -379,6 +448,7 @@ p{text-wrap:pretty}
     <a href="#arriba">Volver arriba</a>
   </div>
 </footer>
+
 <script>(() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const items = document.querySelectorAll("[data-reveal]");
@@ -408,5 +478,6 @@ p{text-wrap:pretty}
     });
   }
 })();</script>
+
 </body>
 </html>
