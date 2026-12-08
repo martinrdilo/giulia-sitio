@@ -143,7 +143,6 @@ p{text-wrap:pretty}
 .hero-photo::before{content:"";position:absolute;inset:14px;border:1px solid var(--accent);border-radius:999px 999px 16px 16px;opacity:.65;pointer-events:none}
 .photo-tag{position:absolute;left:18px;bottom:18px;display:grid;gap:4px;padding:12px 16px;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 18px 38px -26px var(--shadow)}
 .tag-kicker{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--primary)}
-.tag-title{font-size:15px;font-weight:600;line-height:1.3}
 @media (min-width:900px){
   .hero-grid{grid-template-columns:1.08fr .92fr;gap:clamp(40px,5vw,72px)}
   .hero-photo{justify-self:end}
@@ -165,10 +164,6 @@ p{text-wrap:pretty}
 .place-main figcaption,.place-detail figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--ink-soft)}
 .place-side{display:grid;gap:20px;align-content:end}
 .place-detail img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:32% 55%;border-radius:18px}
-.place-card{position:relative;padding:clamp(22px,2.6vw,30px);background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:0 24px 50px -40px var(--shadow)}
-.place-card::before{content:"";position:absolute;left:clamp(22px,2.6vw,30px);top:0;width:56px;height:2px;background:var(--accent)}
-.place-name{margin-top:8px;font-family:var(--display);font-size:clamp(1.45rem,2.3vw,2rem);line-height:1.15;letter-spacing:-.02em;color:var(--primary-deep)}
-.place-modality{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink)}
 @media (min-width:900px){.place-grid{grid-template-columns:1.5fr .8fr;align-items:stretch;gap:clamp(20px,2.6vw,32px)}.place-main{display:grid;align-content:start}.place-main img{aspect-ratio:1.62/1}}
 
 .services{background:var(--paper-deep)}
@@ -177,27 +172,38 @@ p{text-wrap:pretty}
 .first-visit p{font-size:18px;line-height:1.55;color:var(--ink);max-width:62ch}
 .cards{display:grid;gap:16px;align-items:stretch}
 @media (min-width:721px){.cards{grid-template-columns:1fr 1fr}}
-.service{display:flex;flex-direction:column;gap:15px;min-width:0;padding:clamp(20px,2.5vw,28px);background:var(--white);border:1px solid var(--line);border-radius:22px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.service:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 22px 44px -36px var(--shadow)}
-.service-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 12px}
-.service h4{min-width:0;font-size:clamp(1.32rem,1.8vw,1.6rem);font-weight:550;line-height:1.15;letter-spacing:-.015em;color:var(--ink);max-width:20ch;overflow-wrap:break-word}
-.price{flex:none;margin-left:auto;padding:7px 12px;border-radius:var(--pill);background:var(--lilac);color:var(--primary-deep);font-family:var(--body);font-size:15px;font-weight:700;line-height:1.15;letter-spacing:.01em;white-space:nowrap}
+.service{display:flex;flex-direction:column;gap:15px;min-width:0;padding:clamp(20px,2.5vw,28px);background:var(--white);border-top:2px solid var(--accent);border-radius:var(--r-md);box-shadow:0 18px 40px -32px var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+/* L25/T9: la tarjeta es un ítem estirado por la fila de la grilla y, a la vez,
+   una columna flex. Sin esto sus hijos se encogen por debajo de su contenido y
+   la descripción termina debajo de «Incluye»; con flex:none cada bloque mide
+   lo suyo y la fila crece con el contenido. No se tapa con overflow:hidden. */
+.service>*{flex:none}
+.service:hover{transform:translateY(-3px);box-shadow:0 26px 48px -30px var(--shadow)}
+.service h4{min-width:0;font-size:clamp(1.45rem,2vw,1.75rem);font-weight:500;line-height:1.1;letter-spacing:-.02em;color:var(--ink);max-width:20ch;overflow-wrap:break-word;text-wrap:balance}
 .facts{display:grid;gap:12px}
 .facts dt,.label{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.05em;color:var(--primary)}
 .facts dt{margin-bottom:3px}
 .facts dd{font-size:18px;line-height:1.5;color:var(--ink-soft)}
-.proto{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
-.proto-name{font-size:15px;font-weight:600;line-height:1.35;color:var(--primary-deep)}
+.proto{display:grid;gap:10px}
+.proto-name{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
 .proto-name strong{font-weight:700}
-.proto-sub{font-size:15px;font-weight:600;line-height:1.4;color:var(--ink)}
-.proto-body{display:grid;gap:12px;font-size:18px;line-height:1.6;color:var(--ink-soft)}
-.includes{display:grid;gap:4px}
-.incluye{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));font-size:16px;line-height:1.4;color:var(--ink-soft)}
+.proto-sub{font-size:17px;font-weight:600;line-height:1.5;color:var(--ink)}
+.proto-body{display:grid;gap:12px;min-height:4.8em;font-size:17px;line-height:1.6;color:var(--ink-soft)}
+.includes{display:grid;gap:2px}
+/* L25/T9: «Incluye» se compacta sin tocar la letra (sigue a 16px): dos
+   columnas desde 200px por columna, interlineado 1.35, 2px entre filas, viñeta
+   de 5px y un label de 11px con tracking, distinto del «Importante» de las
+   tarjetas. El mínimo de 200px es el medido: con 180px la tarjeta de 480px se
+   partía en dos columnas de 184px que envuelven cuatro de los cinco pasos y la
+   lista quedaba más alta que en una sola columna. */
+.includes .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.incluye{display:grid;gap:2px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));font-size:16px;line-height:1.35;color:var(--ink-soft)}
 .incluye li{position:relative;padding-left:18px}
-.incluye li::before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.incluye li::before{content:"";position:absolute;left:1px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .caution{padding-left:12px;border-left:2px solid var(--accent);font-size:18px;line-height:1.55;color:var(--ink-soft)}
 .caution .label{display:block;margin-bottom:2px}
-.service-link{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:16px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.service-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;padding-top:12px;font-size:16px;font-weight:600;color:var(--primary);text-decoration:none}
+.service-link::after{content:"→";line-height:1}
 .service-link:hover{color:var(--primary-deep)}
 .services-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(36px,5vw,56px);padding:clamp(22px,3vw,32px);border-radius:var(--r-md);background:var(--primary-deep);color:var(--paper)}
 .services-cta p{max-width:40ch;font-size:18px;line-height:1.5}
@@ -217,18 +223,8 @@ p{text-wrap:pretty}
 .quote figcaption{margin-top:24px;font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--lilac)}
 @media (min-width:900px){.giulia-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(48px,6vw,88px)}}
 
-.zine-grid{display:grid;gap:clamp(32px,5vw,56px);align-items:center}
-.zine-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 72%;border-radius:var(--r-md)}
-.zine-photo figcaption{margin-top:10px;font-size:14px;color:var(--ink-soft)}
-.zine h2{font-size:clamp(2.1rem,4.2vw,3.5rem)}
-.zine-lede{margin-top:16px;font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:48ch}
 .product-list{margin-top:26px;border-top:1px solid var(--line)}
 .product-list li{padding:11px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.4;color:var(--ink)}
-.zine-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:26px}
-.soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-soft)}
-.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.zine-note{margin-top:14px;font-size:18px;line-height:1.55;color:var(--ink-soft)}
-@media (min-width:900px){.zine-grid{grid-template-columns:.92fr 1.08fr;gap:clamp(40px,5vw,72px)}}
 
 .contact-grid{display:grid;gap:clamp(32px,5vw,56px)}
 .contact h2{font-size:clamp(2.4rem,5.4vw,4.6rem)}
@@ -397,7 +393,7 @@ p{text-wrap:pretty}
     </div>
     <figure class="hero-photo">
       <img src="fotos/gabinete.webp" alt="Camilla del gabinete con manta lila, lámpara de tratamiento y estantes con productos." width="1150" height="577" decoding="async">
-      <figcaption class="photo-tag"><span class="tag-kicker">El gabinete</span><span class="tag-title">Mar del Plata</span></figcaption>
+      <figcaption class="photo-tag"><span class="tag-kicker">El gabinete</span></figcaption>
     </figure>
   </div>
 </section>
@@ -409,7 +405,7 @@ p{text-wrap:pretty}
         <p class="eyebrow">El lugar</p>
         <h2>El <span class="tint">gabinete.</span></h2>
       </div>
-      <p class="section-lede">En Mar del Plata. Los turnos se piden por WhatsApp.</p>
+      <p class="section-lede">Los turnos se piden por WhatsApp.</p>
     </header>
 
     <div class="place-grid">
@@ -422,11 +418,6 @@ p{text-wrap:pretty}
           <img src="fotos/gabinete.webp" alt="Detalle de la camilla y la lámpara del gabinete." width="1150" height="577" decoding="async">
           <figcaption>La camilla y los productos.</figcaption>
         </figure>
-        <div class="place-card" data-reveal>
-          <p class="eyebrow">Dónde</p>
-          <p class="place-name">Mar del Plata</p>
-          
-        </div>
       </div>
     </div>
   </div>
@@ -443,16 +434,9 @@ p{text-wrap:pretty}
 
     <div class="cards">
       <article class="service" data-reveal id="servicio-higiene-facial-profunda">
-  <div class="service-top">
-    <h4>Higiene facial profunda</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Skin Reset</strong></p>
+  <h4>Higiene facial profunda</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Skin Reset</strong></p>
-      <p class="proto-sub">Higiene facial profunda e integral</p>
-    </div>
     <div class="proto-body">
       <p>Protocolo personalizado. Evalúa la piel e identifica sus características, necesidades y desequilibrios. Mejora la textura y la luminosidad, y prepara la piel para futuros tratamientos.</p>
     </div>
@@ -461,140 +445,77 @@ p{text-wrap:pretty}
     <p class="label">Incluye</p>
     <ul class="incluye"><li>Evaluación de la piel</li><li>Eliminación de impurezas</li><li>Desobstrucción de poros</li><li>Renovación superficial</li><li>Hidratación y equilibrio cutáneo</li></ul>
   </div>
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Higiene%20facial%20profunda.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-hidratacion">
-  <div class="service-top">
-    <h4>Hidratación profunda</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Hydra Boost</strong></p>
+  <h4>Hidratación profunda</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Hydra Boost</strong></p>
-      <p class="proto-sub">Hidratación intensiva</p>
-    </div>
     <div class="proto-body">
       <p>Protocolo destinado a recuperar la hidratación, reforzar la barrera cutánea y mejorar la suavidad, la elasticidad y el aspecto de las líneas de deshidratación.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Hidrataci%C3%B3n%20profunda.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-summer-glow">
-  <div class="service-top">
-    <h4>Peeling de verano</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Summer Glow</strong></p>
+  <h4>Peeling de verano</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Summer Glow</strong></p>
-      <p class="proto-sub">Peeling de verano</p>
-    </div>
     <div class="proto-body">
       <p>Renovación superficial y delicada, destinada a mejorar la textura, unificar visualmente el tono y devolver luminosidad a la piel. Adaptada a la época estival, con estricta fotoprotección.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Peeling%20de%20verano.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-skin-longevity">
-  <div class="service-top">
-    <h4>Longevidad y bienestar cutáneo</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Skin Longevity</strong></p>
+  <h4>Longevidad y bienestar cutáneo</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Skin Longevity</strong></p>
-      <p class="proto-sub">Longevidad y bienestar cutáneo</p>
-    </div>
     <div class="proto-body">
       <p>Enfoque preventivo centrado en preservar la función, la estructura y la resiliencia de la piel a largo plazo.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Longevidad%20y%20bienestar%20cut%C3%A1neo.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-acne">
-  <div class="service-top">
-    <h4>Tratamiento de acné</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Pure Balance</strong></p>
+  <h4>Tratamiento de acné</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Pure Balance</strong></p>
-      <p class="proto-sub">Equilibrio cutáneo</p>
-    </div>
     <div class="proto-body">
+      <p class="proto-sub">Equilibrio cutáneo</p>
       <p>Destinado a pieles grasas y con tendencia acneica. Favorece el equilibrio sebáceo, la descongestión de los poros y la disminución del brillo excesivo.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Tratamiento%20de%20acn%C3%A9.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-rosacea">
-  <div class="service-top">
-    <h4>Rosácea y pieles sensibles</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Calma y Reparación</strong></p>
+  <h4>Rosácea y pieles sensibles</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Calma y Reparación</strong></p>
-      <p class="proto-sub">Pieles sensibles, reactivas y con rosácea</p>
-    </div>
     <div class="proto-body">
       <p>Protocolo especial para pieles sensibles, reactivas y con rosácea. Orientado a aliviar la sensación de ardor, mejorar el confort cutáneo, hidratar y proteger la función barrera.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Ros%C3%A1cea%20y%20pieles%20sensibles.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-exosomas">
-  <div class="service-top">
-    <h4>Exosomas</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Exo Renew</strong></p>
+  <h4>Exosomas</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Exo Renew</strong></p>
-      <p class="proto-sub">Cuidado cosmético con exosomas</p>
-    </div>
     <div class="proto-body">
       <p>Cuidado cosmético con exosomas orientado a mejorar la apariencia, la luminosidad y la calidad de la piel. Una propuesta innovadora de la estética facial.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Exosomas.">Consultá por WhatsApp</a>
 </article>
       <article class="service" data-reveal id="servicio-hydra-lips">
-  <div class="service-top">
-    <h4>Hidratación de labios</h4>
-    <span class="price"><span class="sr-only">Precio: </span>A consultar</span>
-  </div>
-  
+  <p class="proto-name">Protocolo <strong>Hydra Lips</strong></p>
+  <h4>Hidratación de labios</h4>
   <div class="proto">
-    <div class="proto-head">
-      <p class="proto-name">Protocolo <strong>Hydra Lips</strong></p>
-      <p class="proto-sub">Hidratación de labios en profundidad</p>
-    </div>
     <div class="proto-body">
       <p>Hidratación de labios en profundidad, mejorando la textura mediante la aplicación de activos. Aporta un ligero volumen natural y atenúa líneas finas superficiales.</p>
     </div>
   </div>
-  
-  
   <a class="service-link" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20Hidrataci%C3%B3n%20de%20labios.">Consultá por WhatsApp</a>
 </article>
     </div>
@@ -623,23 +544,6 @@ p{text-wrap:pretty}
     </figure>
   </div>
 </section>
-<section class="section zine" id="zine">
-  <div class="wrap zine-grid">
-    <figure class="zine-photo" data-reveal>
-      <img src="fotos/productos-estante.webp" alt="Estante de vidrio con productos de ZINE Laboratorios." width="1247" height="1238" decoding="async">
-      <figcaption>ZINE, en el estante del gabinete.</figcaption>
-    </figure>
-    <div class="zine-copy" data-reveal>
-      <p class="eyebrow">En el gabinete también</p>
-      <h2>ZINE Laboratorios, <span class="tint">en el gabinete.</span></h2>
-      
-      <ul class="product-list" aria-label="Productos ZINE"><li><span>Ácido hialurónico</span></li><li><span>Vitamina C</span></li><li><span>Firmo Cream</span></li><li><span>Fresh Legs</span></li><li><span>Línea ZINE</span></li></ul>
-      <div class="zine-actions">
-        <a class="btn btn-primary" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20consultar%20por%20los%20productos%20ZINE.">Consultá disponibilidad por WhatsApp</a>
-      </div>
-    </div>
-  </div>
-</section>
 <section class="section contact" id="contacto">
   <div class="wrap contact-grid">
     <div class="contact-copy" data-reveal>
@@ -649,8 +553,6 @@ p{text-wrap:pretty}
       <a class="btn btn-primary" href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20pedir%20un%20turno.">Escribime por WhatsApp</a>
     </div>
     <address class="contact-card" data-reveal>
-      <p class="eyebrow">Dónde</p>
-      <p class="place-name">Mar del Plata</p>
       <ul class="contact-list">
         <li><a href="https://wa.me/5492235507283?text=Hola%20Giulia%2C%20quiero%20pedir%20un%20turno."><span class="k">WhatsApp</span><span>223 550-7283</span></a></li>
         <li><a href="https://instagram.com/giulia.teredilo"><span class="k">Instagram</span><span>@giulia.teredilo</span></a></li>
@@ -666,7 +568,7 @@ p{text-wrap:pretty}
       <img src="marca/logo-monograma-negativo.svg" alt="" width="44" height="56" aria-hidden="true">
       <div>
         <p class="foot-name">Giulia</p>
-        <p class="foot-sub">Cosmetología facial · Mar del Plata</p>
+        <p class="foot-sub">Cosmetología facial</p>
       </div>
     </div>
     <nav class="foot-nav" aria-label="Pie de página">
