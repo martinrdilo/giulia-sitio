@@ -175,13 +175,8 @@ p{text-wrap:pretty}
 .services .section-head{margin-bottom:clamp(26px,4vw,44px)}
 .first-visit{display:grid;gap:8px;margin-bottom:clamp(32px,5vw,54px);padding:clamp(20px,3vw,30px);background:var(--white);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:18px}
 .first-visit p{font-size:18px;line-height:1.55;color:var(--ink);max-width:62ch}
-.category{margin-top:clamp(36px,5vw,58px)}
-.cat-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
-.cat-num{font-family:var(--display);font-size:14px;line-height:1;color:var(--primary);letter-spacing:.04em}
-.cat-head h3{font-size:clamp(1.7rem,3vw,2.55rem);font-weight:500;line-height:1.1;color:var(--primary-deep)}
-.cat-count{margin-left:auto;font-size:13px;line-height:1.4;color:var(--ink-soft);white-space:nowrap}
-.cards{display:grid;gap:16px}
-@media (min-width:840px){.cards{grid-template-columns:1fr 1fr}}
+.cards{display:grid;gap:16px;align-items:stretch}
+@media (min-width:721px){.cards{grid-template-columns:1fr 1fr}}
 .service{display:flex;flex-direction:column;gap:15px;min-width:0;padding:clamp(20px,2.5vw,28px);background:var(--white);border:1px solid var(--line);border-radius:22px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .service:hover{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 22px 44px -36px var(--shadow)}
 .service-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 12px}
@@ -191,21 +186,15 @@ p{text-wrap:pretty}
 .facts dt,.label{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.05em;color:var(--primary)}
 .facts dt{margin-bottom:3px}
 .facts dd{font-size:18px;line-height:1.5;color:var(--ink-soft)}
-.proto{border-top:1px solid var(--line);padding-top:4px}
-.proto summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none;font-size:15px;font-weight:600;line-height:1.35;color:var(--primary-deep)}
-.proto summary::-webkit-details-marker{display:none}
-.proto summary strong{font-weight:700}
-.proto-plus{position:relative;width:16px;height:16px;flex:none;color:var(--primary)}
-.proto-plus::before,.proto-plus::after{content:"";position:absolute;inset:7px 0 auto;height:2px;background:currentColor;border-radius:2px;transition:transform .2s ease}
-.proto-plus::after{transform:rotate(90deg)}
-.proto[open] .proto-plus::after{transform:rotate(0)}
-.proto-body{padding:2px 0 4px;font-size:18px;line-height:1.6;color:var(--ink-soft)}
-.proto-body p+p{margin-top:10px}
+.proto{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.proto-name{font-size:15px;font-weight:600;line-height:1.35;color:var(--primary-deep)}
+.proto-name strong{font-weight:700}
 .proto-sub{font-size:15px;font-weight:600;line-height:1.4;color:var(--ink)}
-.proto-cierre{font-family:var(--display);font-size:18px;line-height:1.35;color:var(--primary-deep)}
-.includes{display:grid;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips li{padding:5px 10px;border:1px solid var(--line);border-radius:var(--pill);background:var(--paper);font-size:14px;line-height:1.4;color:var(--ink-soft)}
+.proto-body{display:grid;gap:12px;font-size:18px;line-height:1.6;color:var(--ink-soft)}
+.includes{display:grid;gap:4px}
+.incluye{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));font-size:16px;line-height:1.4;color:var(--ink-soft)}
+.incluye li{position:relative;padding-left:18px}
+.incluye li::before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .caution{padding-left:12px;border-left:2px solid var(--accent);font-size:18px;line-height:1.55;color:var(--ink-soft)}
 .caution .label{display:block;margin-bottom:2px}
 .service-link{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:16px;font-weight:600;color:var(--primary);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -364,7 +353,6 @@ p{text-wrap:pretty}
   .js [data-reveal]{opacity:1;transform:none;transition:none}
   .btn,.service,.producto,.skip{transition:none}
   .btn:hover,.service:hover,.producto:hover{transform:none}
-  .proto-plus::before,.proto-plus::after{transition:none}
 }
 </style>
 </head>
